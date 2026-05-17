@@ -4,8 +4,12 @@ import java.util.Scanner;
 public class Arr3 {
     public static void main(String[] args){
         int [] ar1 = {1,2,3,2,4,5,3,6,1};
-        removeDuplicate(ar1);
-        segregate(ar1);
+        // removeDuplicate(ar1);
+        // segregate(ar1);
+        // largest(ar1);
+        // smallest(ar1);
+        // secondLargest(ar1);
+        secondSmallest(ar1);
     }
 
     //Q1. Remove all the duplicate elements in the array.
@@ -61,4 +65,53 @@ public class Arr3 {
         System.out.println("Duplicate elements: " + Arrays.toString(dup));
     }
     
+    //Q3. largest element in array
+    public static void largest(int[] ar1){
+        int largest = ar1[0];
+        for(int i=1; i<ar1.length; i++){
+            if(largest < ar1[i]){
+                largest = ar1[i];
+            }
+        }
+        System.out.println(largest);
+    }
+
+    // Q4. smallest element in array
+    public static void smallest(int[] ar){
+        int smallest = ar[0];
+        for(int i=1; i<ar.length; i++){
+            if(smallest > ar[i]){
+                smallest = ar[i];
+            }
+        }
+        System.out.println(smallest);
+    }
+
+    // Q5. second largest element array
+    public static void secondLargest(int[] ar){
+        int largest = ar[0];
+        int secLargest=0;
+        for(int i=1; i<ar.length; i++){
+            if(largest< ar[i]){
+                secLargest = largest;
+                largest = ar[i];
+            }
+        }
+        System.out.println(secLargest);
+    }
+
+    //Q6. second smallest element in array
+    public static void secondSmallest(int[] ar){
+        int smallest = Integer.MAX_VALUE;
+        int secSmallest = Integer.MAX_VALUE;
+        for(int i = 0; i<ar.length; i++){
+            if(smallest>ar[i]){
+                secSmallest = smallest;
+                smallest = ar[i];
+            }else if(smallest<ar[i] && secSmallest>ar[i]){
+                secSmallest = ar[i];
+            }
+        }
+        System.out.println(secSmallest);
+    }
 }
